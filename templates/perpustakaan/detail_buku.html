@@ -1,0 +1,78 @@
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}{{ buku.judul }} - SIP-PLAI{% endblock %}
+
+{% block content %}
+<a href="{% url 'katalog' %}" class="btn btn-outline-secondary btn-sm mb-3">← Kembali ke Katalog</a>
+
+<div class="card shadow-sm">
+    <div class="card-body">
+        <div class="mb-3">
+            {% if grade %}
+                {% if grade.grade == 'Baik' %}
+                    <span class="badge bg-success fs-6">Baik</span>
+                {% elif grade.grade == 'Perbaikan' %}
+                    <span class="badge bg-warning text-dark fs-6">Perbaikan</span>
+                {% elif grade.grade == 'Rusak' %}
+                    <span class="badge bg-danger fs-6">Rusak</span>
+                {% endif %}
+            {% else %}
+                <span class="badge bg-secondary fs-6">Belum dicatat</span>
+            {% endif %}
+
+            {% if buku.stok_tersedia > 0 and grade.grade != 'Rusak' and grade.grade != 'Perbaikan' %}
+                <span class="badge bg-primary ms-1 fs-6">Tersedia ({{ buku.stok_tersedia }})</span>
+            {% else %}
+                <span class="badge bg-dark ms-1 fs-6">Tidak Tersedia</span>
+            {% endif %}
+        </div>
+
+        <h4 class="card-title">{{ buku.judul }}</h4>
+        <p class="text-muted mb-1">{{ buku.pengarang }}</p>
+
+        <hr>
+
+        <div class="row g-2">
+            {% if buku.penerbit %}
+            <div class="col-md-6">
+                <small class="text-muted d-block">Penerbit</small>
+                <span>{{ buku.penerbit }}</span>
+            </div>
+            {% endif %}
+            {% if buku.isbn %}
+            <div class="col-md-6">
+                <small class="text-muted d-block">ISBN</small>
+                <span>{{ buku.isbn }}</span>
+            </div>
+            {% endif %}
+            {% if buku.kategori %}
+            <div class="col-md-6">
+                <small class="text-muted d-block">Kategori</small>
+                <span class="badge bg-light text-dark border">{{ buku.kategori }}</span>
+            </div>
+            {% endif %}
+            <div class="col-md-6">
+                <small class="text-muted d-block">Stok Total</small>
+                <span>{{ buku.stok_total }}</span>
+            </div>
+        </div>
+
+        {% if grade and grade.keterangan %}
+        <div class="mt-3">
+            <small class="text-muted d-block">Catatan Kondisi Fisik</small>
+            <span>{{ grade.keterangan }}</span>
+        </div>
+        {% endif %}
+
+        {% if peminjaman_aktif %}
+        <hr>
+        <div class="alert alert-warning mb-0">
+            <h6 class="alert-heading">Sedang Dipinjam</h6>
+            <p class="mb-1"><strong>Peminjam:</strong> {{ peminjaman_aktif.id_pengguna.nama_lengkap }}</p>
+            <p class="mb-1"><strong>Dipinjam sejak:</strong> {{ peminjaman_aktif.tanggal_pinjam|date:"d M Y" }}</p>
+            <p class="mb-0"><strong>Estimasi kembali:</strong> {{ peminjaman_aktif.estimasi_kembali|date:"d M Y" }}</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

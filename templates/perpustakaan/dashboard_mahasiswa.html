@@ -1,0 +1,18 @@
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}Dashboard Mahasiswa - SIP-PLAI{% endblock %}
+
+{% block content %}
+<h5 class="mb-1">Dashboard Mahasiswa</h5>
+<p class="text-muted mb-4">Selamat datang, {{ request.session.nama }}.</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Katalog Buku</h6>
+            <p class="text-muted small">Cari dan lihat koleksi buku tersedia</p>
+            <a href="{% url 'katalog' %}" class="btn btn-primary btn-sm">Buka Katalog</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
