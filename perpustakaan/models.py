@@ -1,4 +1,6 @@
 from django.db import models
+from django.db.models.signals import post_save
+from django.dispatch import receiver
 
 
 class Pengguna(models.Model):
@@ -68,7 +70,7 @@ class Peminjaman(models.Model):
     ]
     STATUS_CHOICES = [
         ('Aktif', 'Aktif'),
-        ('Selesai', 'selesai'),
+        ('Selesai', 'Selesai'),
     ]
 
     id_transaksi = models.AutoField(primary_key=True)
@@ -139,3 +141,13 @@ class Sesi(models.Model):
     class Meta:
         db_table = 'sesi'
         verbose_name_plural = 'Sesi'
+
+
+
+@receiver(post_save, sender=Peminjaman)
+def update_stok_peminjaman(sender, instance, created, **kwargs):
+    buku = instance.id_buku
+    # Hitung ulang stok_tersedia dari data aktual
+    dipinjam = Peminjaman.objects.filter(id_buku=buku, status='Aktif').count()
+    buku.stok_tersedia = max(0, buku.stok_total - dipinjam)
+    buku.save(update_fields=['stok_tersedia'])

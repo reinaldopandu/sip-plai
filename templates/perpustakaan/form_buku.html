@@ -1,0 +1,88 @@
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}{{ judul_halaman }} - SIP-PLAI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-12 col-md-7">
+
+<a href="{% url 'kelola_buku' %}" class="btn btn-outline-secondary btn-sm mb-3">← Kembali</a>
+<h5 class="mb-3">{{ judul_halaman }}</h5>
+
+<div class="card shadow-sm">
+<div class="card-body">
+<form method="post" novalidate>
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Judul <span class="text-danger">*</span></label>
+        <input type="text" name="judul" value="{{ form.judul.value|default:'' }}"
+            class="form-control {% if form.judul.errors %}is-invalid{% endif %}" required>
+        {% if form.judul.errors %}<div class="invalid-feedback">{{ form.judul.errors|join:", " }}</div>{% endif %}
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Pengarang <span class="text-danger">*</span></label>
+        <input type="text" name="pengarang" value="{{ form.pengarang.value|default:'' }}"
+            class="form-control {% if form.pengarang.errors %}is-invalid{% endif %}" required>
+        {% if form.pengarang.errors %}<div class="invalid-feedback">{{ form.pengarang.errors|join:", " }}</div>{% endif %}
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Penerbit</label>
+            <input type="text" name="penerbit" value="{{ form.penerbit.value|default:'' }}"
+                class="form-control {% if form.penerbit.errors %}is-invalid{% endif %}">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">ISBN</label>
+            <input type="text" name="isbn" value="{{ form.isbn.value|default:'' }}" maxlength="13"
+                class="form-control {% if form.isbn.errors %}is-invalid{% endif %}">
+            {% if form.isbn.errors %}<div class="invalid-feedback">{{ form.isbn.errors|join:", " }}</div>{% endif %}
+        </div>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Kategori</label>
+            <input type="text" name="kategori" value="{{ form.kategori.value|default:'' }}"
+                class="form-control">
+        </div>
+        <div class="col-md-6">
+            <label class="form-label fw-semibold">Kode Barcode</label>
+            <input type="text" name="kode_barcode" value="{{ form.kode_barcode.value|default:'' }}"
+                class="form-control">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Stok Total <span class="text-danger">*</span></label>
+        <input type="number" name="stok_total" value="{{ form.stok_total.value|default:'1' }}" min="1"
+            class="form-control {% if form.stok_total.errors %}is-invalid{% endif %}" required>
+        {% if form.stok_total.errors %}<div class="invalid-feedback">{{ form.stok_total.errors|join:", " }}</div>{% endif %}
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Grade Fisik <span class="text-danger">*</span></label>
+        <select name="grade_fisik" class="form-select {% if form.grade_fisik.errors %}is-invalid{% endif %}" required>
+            <option value="">-- Pilih Grade Fisik --</option>
+            <option value="Baik" {% if form.grade_fisik.value == 'Baik' %}selected{% endif %}>Baik</option>
+            <option value="Perbaikan" {% if form.grade_fisik.value == 'Perbaikan' %}selected{% endif %}>Perbaikan</option>
+            <option value="Rusak" {% if form.grade_fisik.value == 'Rusak' %}selected{% endif %}>Rusak</option>
+        </select>
+        {% if form.grade_fisik.errors %}<div class="invalid-feedback">{{ form.grade_fisik.errors|join:", " }}</div>{% endif %}
+        <div class="form-text mt-1">
+            <span class="badge bg-success">Baik</span> layak pinjam &nbsp;
+            <span class="badge bg-warning text-dark">Perbaikan</span> sedang dipelihara &nbsp;
+            <span class="badge bg-danger">Rusak</span> tidak layak pinjam
+        </div>
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100">Simpan</button>
+</form>
+</div>
+</div>
+
+</div>
+</div>
+{% endblock %}

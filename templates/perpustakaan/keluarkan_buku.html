@@ -1,0 +1,66 @@
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}Keluarkan Buku - SIP-PLAI{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+<div class="col-12 col-md-6">
+
+<a href="{% url 'kelola_buku' %}" class="btn btn-outline-secondary btn-sm mb-3">← Kembali</a>
+<h5 class="mb-3 text-danger">Keluarkan Buku (OUT)</h5>
+
+{% if messages %}
+    {% for msg in messages %}
+        <div class="alert alert-danger py-2">{{ msg }}</div>
+    {% endfor %}
+{% endif %}
+
+<div class="card border-danger shadow-sm mb-3">
+    <div class="card-body">
+        <h6 class="card-title">{{ buku.judul }}</h6>
+        <p class="text-muted small mb-1">{{ buku.pengarang }}</p>
+        {% if grade %}
+            {% if grade.grade == 'Baik' %}<span class="badge bg-success">Baik</span>
+            {% elif grade.grade == 'Perbaikan' %}<span class="badge bg-warning text-dark">Perbaikan</span>
+            {% elif grade.grade == 'Rusak' %}<span class="badge bg-danger">Rusak</span>
+            {% endif %}
+        {% endif %}
+        <span class="badge bg-secondary ms-1">Stok: {{ buku.stok_total }}</span>
+    </div>
+</div>
+
+{% if grade and grade.grade != 'Rusak' and grade.grade != 'Perbaikan' %}
+<div class="alert alert-warning py-2">
+    <strong>Perhatian:</strong> Buku ini masih dalam kondisi <strong>{{ grade.grade }}</strong>. Yakin ingin mengeluarkan?
+</div>
+{% endif %}
+
+<div class="card shadow-sm">
+<div class="card-body">
+<form method="post">
+    {% csrf_token %}
+
+    <div class="mb-3">
+        <label class="form-label fw-semibold">Alasan Pengeluaran <span class="text-danger">*</span></label>
+        <select name="alasan" class="form-select" required>
+            <option value="">-- Pilih Alasan --</option>
+            {% for alasan in alasan_choices %}
+            <option value="{{ alasan }}">{{ alasan }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-4">
+        <label class="form-label fw-semibold">Catatan <span class="text-danger">*</span></label>
+        <textarea name="catatan" class="form-control" rows="3" minlength="10" required
+            placeholder="Deskripsikan kondisi buku minimal 10 karakter..."></textarea>
+    </div>
+
+    <button type="submit" class="btn btn-danger w-100">Konfirmasi Keluarkan Buku</button>
+</form>
+</div>
+</div>
+
+</div>
+</div>
+{% endblock %}

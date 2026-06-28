@@ -1,22 +1,25 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard Pustakawan - SIP-PLAI</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
-<body>
-<nav class="navbar navbar-dark bg-success px-3">
-    <span class="navbar-brand">SIP-PLAI</span>
-    <div class="d-flex align-items-center gap-3">
-        <span class="text-white">{{ request.session.nama }}</span>
-        <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm">Keluar</a>
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}Dashboard Pustakawan - SIP-PLAI{% endblock %}
+
+{% block content %}
+<h5 class="mb-1">Dashboard Pustakawan</h5>
+<p class="text-muted mb-4">Selamat datang, {{ request.session.nama }}.</p>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Katalog Buku</h6>
+            <p class="text-muted small">Lihat koleksi buku perpustakaan</p>
+            <a href="{% url 'katalog' %}" class="btn btn-outline-primary btn-sm">Buka Katalog</a>
+        </div>
     </div>
-</nav>
-<div class="container mt-4">
-    <h5>Dashboard Pustakawan</h5>
-    <p class="text-muted">Selamat datang, {{ request.session.nama }}.</p>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center p-3">
+            <h6>Kelola Buku</h6>
+            <p class="text-muted small">Input (IN), edit, dan keluarkan (OUT) buku</p>
+            <a href="{% url 'kelola_buku' %}" class="btn btn-primary btn-sm">Kelola Buku</a>
+        </div>
+    </div>
 </div>
-</body>
-</html>
+{% endblock %}

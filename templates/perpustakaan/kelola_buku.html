@@ -1,0 +1,67 @@
+{% extends "perpustakaan/base.html" %}
+
+{% block title %}Kelola Buku - SIP-PLAI{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h5 class="mb-0">Kelola Buku</h5>
+    <a href="{% url 'input_buku' %}" class="btn btn-success btn-sm">+ Input Buku Baru (IN)</a>
+</div>
+
+{% if messages %}
+    {% for msg in messages %}
+        <div class="alert alert-{{ msg.tags }} alert-dismissible fade show py-2" role="alert">
+            {{ msg }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Judul</th>
+                <th>Pengarang</th>
+                <th>ISBN</th>
+                <th>Grade</th>
+                <th>Stok</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in hasil %}
+            {% with buku=item.buku grade=item.grade %}
+            <tr {% if buku.kode_barcode|slice:":5" == "ARSIP" %}class="table-secondary text-muted"{% endif %}>
+                <td>
+                    {{ buku.judul }}
+                    {% if buku.kode_barcode|slice:":5" == "ARSIP" %}
+                        <span class="badge bg-secondary ms-1">Diarsipkan</span>
+                    {% endif %}
+                </td>
+                <td>{{ buku.pengarang }}</td>
+                <td><small>{{ buku.isbn|default:"-" }}</small></td>
+                <td>
+                    {% if grade %}
+                        {% if grade.grade == 'Baik' %}<span class="badge bg-success">Baik</span>
+                        {% elif grade.grade == 'Perbaikan' %}<span class="badge bg-warning text-dark">Perbaikan</span>
+                        {% elif grade.grade == 'Rusak' %}<span class="badge bg-danger">Rusak</span>
+                        {% endif %}
+                    {% else %}
+                        <span class="badge bg-secondary">Belum dicatat</span>
+                    {% endif %}
+                </td>
+                <td>{{ buku.stok_tersedia }} / {{ buku.stok_total }}</td>
+                <td>
+                    {% if buku.kode_barcode|slice:":5" != "ARSIP" %}
+                    <a href="{% url 'edit_buku' buku.id_buku %}" class="btn btn-outline-primary btn-sm">Edit</a>
+                    <a href="{% url 'keluarkan_buku' buku.id_buku %}" class="btn btn-outline-danger btn-sm">Keluarkan (OUT)</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endwith %}
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

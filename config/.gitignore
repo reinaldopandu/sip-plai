@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.pyc
+
+# Database (biar tidak ikut upload)
+db.sqlite3
+
+# Virtual Environment (biar tidak ikut upload)
+venv/
+
+# File editor
+.vscode/
+
+# Secrets and Environment variables
+.env

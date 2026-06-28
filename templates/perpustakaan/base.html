@@ -27,6 +27,9 @@
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'dashboard_pustakawan' %}">Dashboard</a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'kelola_buku' %}">Kelola Buku</a>
+                </li>
                 {% elif request.session.peran == 'Kepala Pustakawan' %}
                 <li class="nav-item">
                     <a class="nav-link" href="{% url 'dashboard_kepala' %}">Dashboard</a>
